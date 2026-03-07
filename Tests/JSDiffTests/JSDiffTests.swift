@@ -8,7 +8,7 @@ struct JSDiffTests {
     struct InitializationTests {
         @Test("Initialize successfully")
         func initSuccess() async {
-            let diff = await JSDiff()
+            let diff = JSDiff()
             #expect(diff != nil, "JSDiff should initialize successfully")
         }
     }
@@ -17,7 +17,7 @@ struct JSDiffTests {
     struct DiffCharsTests {
         @Test("Diff simple strings")
         func diffSimple() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -28,7 +28,7 @@ struct JSDiffTests {
         
         @Test("Diff identical strings")
         func diffIdentical() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -40,7 +40,7 @@ struct JSDiffTests {
         
         @Test("Diff with ignoreCase")
         func diffIgnoreCase() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -57,7 +57,7 @@ struct JSDiffTests {
     struct DiffWordsTests {
         @Test("Diff words")
         func diffWords() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -68,7 +68,7 @@ struct JSDiffTests {
         
         @Test("Diff words with space")
         func diffWordsWithSpace() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -82,7 +82,7 @@ struct JSDiffTests {
     struct DiffLinesTests {
         @Test("Diff lines")
         func diffLines() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -96,7 +96,7 @@ struct JSDiffTests {
         
         @Test("Diff lines with newlineIsToken")
         func diffLinesWithNewlineToken() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -111,7 +111,7 @@ struct JSDiffTests {
     struct DiffSentencesTests {
         @Test("Diff sentences")
         func diffSentences() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -128,7 +128,7 @@ struct JSDiffTests {
     struct DiffCssTests {
         @Test("Diff CSS")
         func diffCss() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -145,7 +145,7 @@ struct JSDiffTests {
     struct DiffJsonTests {
         @Test("Diff JSON strings")
         func diffJsonStrings() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -159,7 +159,7 @@ struct JSDiffTests {
         
         @Test("Diff encodable objects")
         func diffEncodable() async throws {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -181,7 +181,7 @@ struct JSDiffTests {
     struct DiffArraysTests {
         @Test("Diff string arrays")
         func diffArrays() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -198,7 +198,7 @@ struct JSDiffTests {
     struct PatchTests {
         @Test("Create patch")
         func createPatch() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -213,7 +213,7 @@ struct JSDiffTests {
         
         @Test("Create two files patch")
         func createTwoFilesPatch() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -234,7 +234,7 @@ struct JSDiffTests {
         
         @Test("Apply patch")
         func applyPatch() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -251,7 +251,7 @@ struct JSDiffTests {
         
         @Test("Structured patch")
         func structuredPatch() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -273,7 +273,7 @@ struct JSDiffTests {
         
         @Test("Parse patch")
         func parsePatch() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -295,7 +295,7 @@ struct JSDiffTests {
         
         @Test("Reverse patch")
         func reversePatch() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -315,7 +315,7 @@ struct JSDiffTests {
     struct ConversionTests {
         @Test("Convert to XML")
         func convertToXML() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -329,7 +329,7 @@ struct JSDiffTests {
         
         @Test("Convert to DMP")
         func convertToDMP() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -371,7 +371,7 @@ struct JSDiffTests {
     struct EdgeCaseTests {
         @Test("Empty strings")
         func emptyStrings() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -382,7 +382,7 @@ struct JSDiffTests {
         
         @Test("Very different strings")
         func veryDifferent() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }
@@ -398,7 +398,7 @@ struct JSDiffTests {
         
         @Test("Unicode characters")
         func unicodeCharacters() async {
-            guard let diff = await JSDiff() else {
+            guard let diff = JSDiff() else {
                 Issue.record("Failed to initialize JSDiff")
                 return
             }

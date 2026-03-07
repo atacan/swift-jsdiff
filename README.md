@@ -32,7 +32,7 @@ Or add it directly in Xcode:
 import JSDiff
 
 // JSDiff is an actor, so initialize it in an async context
-let diff = await JSDiff()
+let diff = JSDiff()
 ```
 
 ### Character-Level Diff
