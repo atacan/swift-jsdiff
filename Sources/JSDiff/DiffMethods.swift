@@ -57,6 +57,25 @@ extension JSDiff {
         let result = invokeMethod("diffArrays", withArguments: [old, new, options.toDictionary()])
         return extractArrayChanges(from: result)
     }
+    
+    public func diff(_ type: DiffType, _ old: String, _ new: String) -> [Change] {
+        switch type {
+        case .chars:
+            return diffChars(old, new)
+        case .words:
+            return diffWords(old, new)
+        case .wordsWithSpace:
+            return diffWordsWithSpace(old, new)
+        case .lines:
+            return diffLines(old, new)
+        case .sentences:
+            return diffSentences(old, new)
+        case .css:
+            return diffCss(old, new)
+        case .json:
+            return diffJson(old, new)
+        }
+    }
 }
 
 public enum JSDiffError: Error, Sendable {

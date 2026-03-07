@@ -21,24 +21,12 @@ struct DiffPreviewView: View {
     @State private var newText: String = "Hello Swift!\nThis is a test.\nNew line added.\nAnother line modified."
     @State private var xmlOutput: String?
     
-    enum DiffType: String, CaseIterable, Identifiable {
-        case chars = "Characters"
-        case words = "Words"
-        case wordsWithSpace = "Words with Space"
-        case lines = "Lines"
-        case sentences = "Sentences"
-        case css = "CSS"
-        case json = "JSON"
-        
-        var id: String { rawValue }
-    }
-    
     var body: some View {
         VSplitView {
             VStack(alignment: .leading) {
                 Picker("Diff Type", selection: $selectedDiffType) {
                     ForEach(DiffType.allCases) { type in
-                        Text(type.rawValue).tag(type)
+                        Text(type.displayName).tag(type)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -100,29 +88,7 @@ struct DiffPreviewView: View {
             return 
         }
         
-        var changes: [Change]?
-        
-        switch selectedDiffType {
-        case .chars:
-            changes = await jsDiff.diffChars(oldText, newText)
-        case .words:
-            changes = await jsDiff.diffWords(oldText, newText)
-        case .wordsWithSpace:
-            changes = await jsDiff.diffWordsWithSpace(oldText, newText)
-        case .lines:
-            changes = await jsDiff.diffLines(oldText, newText)
-        case .sentences:
-            changes = await jsDiff.diffSentences(oldText, newText)
-        case .css:
-            changes = await jsDiff.diffCss(oldText, newText)
-        case .json:
-            changes = await jsDiff.diffJson(oldText, newText)
-        }
-        
-        guard let changes else { 
-            xmlOutput = nil
-            return 
-        }
+        let changes = await jsDiff.diff(selectedDiffType, oldText, newText)
         xmlOutput = await jsDiff.convertChangesToXML(changes)
     }
     
