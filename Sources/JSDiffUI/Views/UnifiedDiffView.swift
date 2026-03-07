@@ -13,18 +13,17 @@ public struct UnifiedDiffView: View {
     public var body: some View {
         let lineItems = DiffLineProcessor.processChanges(changes)
         
-        ScrollView([.horizontal, .vertical]) {
-            VStack(spacing: style.lineSpacing) {
-                ForEach(lineItems) { item in
-                    UnifiedLineView(
-                        lineItem: item,
-                        style: style,
-                        showLineNumbers: style.showLineNumbers
-                    )
-                }
+        VStack(spacing: style.lineSpacing) {
+            ForEach(lineItems) { item in
+                UnifiedLineView(
+                    lineItem: item,
+                    style: style,
+                    showLineNumbers: style.showLineNumbers
+                )
             }
-            .padding(8)
         }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -45,18 +44,17 @@ public struct UnifiedPatchView: View {
             
             let lineItems = DiffLineProcessor.processHunks(patch.hunks)
             
-            ScrollView([.horizontal, .vertical]) {
-                VStack(spacing: style.lineSpacing) {
-                    ForEach(lineItems) { item in
-                        UnifiedLineView(
-                            lineItem: item,
-                            style: style,
-                            showLineNumbers: style.showLineNumbers
-                        )
-                    }
+            VStack(spacing: style.lineSpacing) {
+                ForEach(lineItems) { item in
+                    UnifiedLineView(
+                        lineItem: item,
+                        style: style,
+                        showLineNumbers: style.showLineNumbers
+                    )
                 }
-                .padding(8)
             }
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
     

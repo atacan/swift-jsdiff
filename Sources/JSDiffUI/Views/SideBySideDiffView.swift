@@ -84,21 +84,20 @@ struct DiffColumnView: View {
             
             Divider()
             
-            ScrollView([.horizontal, .vertical]) {
-                VStack(spacing: style.lineSpacing) {
-                    ForEach(lines) { line in
-                        DiffColumnLineView(
-                            line: line,
-                            style: style,
-                            highlightAdded: highlightAdded,
-                            highlightRemoved: highlightRemoved,
-                            showLineNumbers: style.showLineNumbers
-                        )
-                    }
+            VStack(spacing: style.lineSpacing) {
+                ForEach(lines) { line in
+                    DiffColumnLineView(
+                        line: line,
+                        style: style,
+                        highlightAdded: highlightAdded,
+                        highlightRemoved: highlightRemoved,
+                        showLineNumbers: style.showLineNumbers
+                    )
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
             }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
     
