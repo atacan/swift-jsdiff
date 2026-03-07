@@ -16,7 +16,7 @@ public struct Change: Sendable, Codable, Equatable {
         removed
     }
     
-    internal init(value: String, added: Bool, removed: Bool, count: Int) {
+    public init(value: String, added: Bool, removed: Bool, count: Int) {
         self.value = value
         self.added = added
         self.removed = removed

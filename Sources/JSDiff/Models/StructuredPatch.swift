@@ -1,9 +1,13 @@
-public struct StructuredPatch: Sendable, Codable, Equatable {
+public struct StructuredPatch: Sendable, Codable, Equatable, Identifiable {
     public let oldFileName: String
     public let newFileName: String
     public let oldHeader: String?
     public let newHeader: String?
     public let hunks: [Hunk]
+    
+    public var id: String {
+        "\(oldFileName)->\(newFileName)"
+    }
     
     internal init(oldFileName: String, newFileName: String, oldHeader: String?, newHeader: String?, hunks: [Hunk]) {
         self.oldFileName = oldFileName

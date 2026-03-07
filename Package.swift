@@ -4,15 +4,20 @@ import PackageDescription
 let package = Package(
     name: "JSDiff",
     platforms: [
-        .macOS(.v11),
-        .iOS(.v12),
-        .tvOS(.v12),
+        .macOS(.v12),
+        .iOS(.v15),
+        .tvOS(.v15),
+        .watchOS(.v8),
         .visionOS(.v1)
     ],
     products: [
         .library(
             name: "JSDiff",
             targets: ["JSDiff"]
+        ),
+        .library(
+            name: "JSDiffUI",
+            targets: ["JSDiffUI"]
         ),
     ],
     targets: [
@@ -22,6 +27,10 @@ let package = Package(
                 .copy("Resources/diff.min.js"),
                 .copy("Resources/LICENSE")
             ]
+        ),
+        .target(
+            name: "JSDiffUI",
+            dependencies: ["JSDiff"]
         ),
         .testTarget(
             name: "JSDiffTests",
