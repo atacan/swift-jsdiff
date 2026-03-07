@@ -4,8 +4,13 @@ A Swift wrapper around [jsdiff](https://github.com/kpdecker/jsdiff) using JavaSc
 
 ## Requirements
 
+### JSDiff (Core Library)
 - macOS 11.0+ / iOS 12.0+ / tvOS 12.0+ / visionOS 1.0+
 - Swift 5.5+ (for actor-based concurrency)
+
+### JSDiffUI (SwiftUI Views)
+- macOS 12.0+ / iOS 15.0+ / tvOS 15.0+ / watchOS 8.0+ / visionOS 1.0+
+- Swift 5.5+
 
 ## Installation
 
@@ -23,6 +28,16 @@ Or add it directly in Xcode:
 1. File → Add Package Dependencies
 2. Enter the repository URL
 3. Select the version and add to your target
+
+### Importing
+
+```swift
+// Core diffing functionality
+import JSDiff
+
+// SwiftUI visualization views (optional)
+import JSDiffUI
+```
 
 ## Usage
 
@@ -220,6 +235,169 @@ let dmp = await diff?.convertChangesToDMP(changes ?? [])
 for change in dmp ?? [] {
     print("Operation: \(change.operation), Value: \(change.value)")
     // operation: 0 = unchanged, 1 = added, -1 = removed
+}
+```
+
+## SwiftUI Visualization (JSDiffUI)
+
+The `JSDiffUI` module provides ready-to-use SwiftUI views for visualizing diff output. It supports three display styles: inline, side-by-side, and unified.
+
+### Basic Usage
+
+```swift
+import JSDiff
+import JSDiffUI
+
+// Compute the diff
+let diff = JSDiff()
+let changes = await diff?.diffLines(oldText, newText)
+
+// Display inline style
+DiffView(changes: changes ?? [], displayStyle: .inline)
+
+// Or side-by-side comparison
+DiffView(changes: changes ?? [], displayStyle: .sideBySide)
+
+// Or unified diff format
+DiffView(changes: changes ?? [], displayStyle: .unified)
+```
+
+### Display Styles
+
+| Style | Description |
+|-------|-------------|
+| `.inline` | Single text view with changes highlighted in-place |
+| `.sideBySide` | Two-column view showing original and new versions |
+| `.unified` | Traditional patch format with `+`/`-` prefixes |
+
+### Styling Configuration
+
+The `DiffStyle` struct provides extensive customization:
+
+```swift
+// Use a preset style
+DiffView(changes: changes, style: .dark)
+DiffView(changes: changes, style: .minimal)
+DiffView(changes: changes, style: .colorful)
+
+// Custom configuration
+let customStyle = DiffStyle(
+    addedBackground: .green.opacity(0.25),
+    addedText: .primary,
+    removedBackground: .red.opacity(0.25),
+    removedText: .primary,
+    font: .system(.body, design: .monospaced),
+    showLineNumbers: true,
+    addedPrefix: "+",
+    removedPrefix: "-"
+)
+
+DiffView(changes: changes, style: customStyle)
+```
+
+### Modifier Methods
+
+Chain modifiers for convenient configuration:
+
+```swift
+DiffView(changes: changes, displayStyle: .sideBySide)
+    .diffStyle(.colorful)
+    .showLineNumbers(false)
+    .font(.system(.caption, design: .monospaced))
+```
+
+### Available Style Presets
+
+| Preset | Description |
+|--------|-------------|
+| `.default` | Standard colors with line numbers |
+| `.dark` | Optimized for dark mode |
+| `.minimal` | Subtle highlighting, no line numbers |
+| `.colorful` | Vibrant green/red highlights |
+
+### DiffStyle Configuration Options
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `addedBackground` | `Color` | Green 20% | Background for added inline text |
+| `addedText` | `Color` | `.primary` | Text color for added content |
+| `removedBackground` | `Color` | Red 20% | Background for removed inline text |
+| `removedText` | `Color` | `.primary` | Text color for removed content |
+| `addedLineBackground` | `Color` | Green 15% | Background for added lines |
+| `removedLineBackground` | `Color` | Red 15% | Background for removed lines |
+| `font` | `Font` | Monospaced body | Font for diff content |
+| `showLineNumbers` | `Bool` | `true` | Show line numbers column |
+| `lineSpacing` | `CGFloat` | `2` | Spacing between lines |
+| `addedPrefix` | `String` | `"+"` | Prefix for added lines (unified style) |
+| `removedPrefix` | `String` | `"-"` | Prefix for removed lines (unified style) |
+| `minLineHeight` | `CGFloat` | `22` | Minimum height per line |
+
+### DiffStyle Builder Methods
+
+```swift
+let style = DiffStyle.default
+    .withShowLineNumbers(false)
+    .withFont(.system(.caption, design: .monospaced))
+    .withLineSpacing(4)
+    .withAddedColors(background: .green.opacity(0.3), text: .green)
+    .withRemovedColors(background: .red.opacity(0.3), text: .red)
+    .withPrefixes(added: "→", removed: "←")
+```
+
+### Individual Views
+
+For more control, use individual view components:
+
+```swift
+// Inline view with character-level highlighting
+InlineDiffView(changes: changes, style: .default)
+
+// Side-by-side comparison
+SideBySideDiffView(changes: changes, style: .default)
+
+// Unified diff view
+UnifiedDiffView(changes: changes, style: .default)
+```
+
+### Patch Views
+
+Display structured patches with file headers:
+
+```swift
+// Single patch
+let patch = await diff?.structuredPatch(
+    oldFileName: "original.txt",
+    newFileName: "modified.txt",
+    old: oldContent,
+    new: newContent
+)
+
+if let patch {
+    PatchView(patch: patch)
+}
+
+// Multiple patches
+let patches = await diff?.parsePatch(patchString)
+if let patches {
+    PatchesView(patches: patches)
+}
+```
+
+### Style Picker Component
+
+Include a style picker for user customization:
+
+```swift
+struct DiffPreviewView: View {
+    @State private var displayStyle: DiffDisplayStyle = .inline
+    let changes: [Change]
+    
+    var body: some View {
+        VStack {
+            DiffStylePicker(displayStyle: $displayStyle)
+            DiffView(changes: changes, displayStyle: displayStyle)
+        }
+    }
 }
 ```
 
