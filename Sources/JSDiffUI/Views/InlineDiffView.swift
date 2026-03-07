@@ -11,12 +11,11 @@ public struct InlineDiffView: View {
     }
     
     public var body: some View {
-        ScrollView([.horizontal, .vertical]) {
-            Text(attributedText)
-                .font(style.font)
-                .textSelection(.enabled)
-                .padding()
-        }
+        Text(attributedText)
+            .font(style.font)
+            .textSelection(.enabled)
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
     
     private var attributedText: AttributedString {
