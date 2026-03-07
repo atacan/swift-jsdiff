@@ -270,6 +270,11 @@ DiffView(changes: changes ?? [], displayStyle: .unified)
 | `.sideBySide` | Two-column view showing original and new versions |
 | `.unified` | Traditional patch format with `+`/`-` prefixes |
 
+<img width="1279" height="909" alt="Screenshot 2026-03-07 at 19 16 40" src="https://github.com/user-attachments/assets/3a5691b2-d8fa-44fe-a9c7-24bc772edf94" />
+<img width="949" height="490" alt="Screenshot 2026-03-07 at 19 16 50" src="https://github.com/user-attachments/assets/fc4d34bc-68e2-41e3-83d1-f3299899585b" />
+<img width="1057" height="888" alt="Screenshot 2026-03-07 at 19 17 00" src="https://github.com/user-attachments/assets/e0293fa7-4452-424e-aef8-e0cb1f9db87b" />
+
+
 ### Styling Configuration
 
 The `DiffStyle` struct provides extensive customization:
