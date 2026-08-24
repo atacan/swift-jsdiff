@@ -311,6 +311,19 @@ DiffView(changes: changes, displayStyle: .sideBySide)
     .font(.system(.caption, design: .monospaced))
 ```
 
+### Wrapped Lines
+
+Long lines can be wrapped onto multiple visual rows instead of being truncated. Continuation rows are marked with a `↪` marker, keep the line's background highlight, and leave the line-number gutter blank so alignment is preserved:
+
+```swift
+DiffView(changes: changes, displayStyle: .unified)
+    .wrapLines(true)
+
+// Custom continuation marker
+DiffView(changes: changes)
+    .wrapLines(true, marker: "… ")
+```
+
 ### Available Style Presets
 
 | Preset | Description |
@@ -336,6 +349,8 @@ DiffView(changes: changes, displayStyle: .sideBySide)
 | `addedPrefix` | `String` | `"+"` | Prefix for added lines (unified style) |
 | `removedPrefix` | `String` | `"-"` | Prefix for removed lines (unified style) |
 | `minLineHeight` | `CGFloat` | `22` | Minimum height per line |
+| `wrapLongLines` | `Bool` | `false` | Wrap long lines onto multiple visual rows |
+| `wrapMarker` | `String` | `"↪ "` | Marker shown on wrapped continuation rows |
 
 ### DiffStyle Builder Methods
 

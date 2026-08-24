@@ -20,6 +20,8 @@ public struct DiffStyle: Sendable {
     public var contextLinesToShow: Int
     public var maxLineWidth: CGFloat?
     public var minLineHeight: CGFloat
+    public var wrapLongLines: Bool
+    public var wrapMarker: String
     
     public init(
         addedBackground: Color = Color.green.opacity(0.2),
@@ -39,7 +41,9 @@ public struct DiffStyle: Sendable {
         removedPrefix: String = "-",
         contextLinesToShow: Int = 3,
         maxLineWidth: CGFloat? = nil,
-        minLineHeight: CGFloat = 22
+        minLineHeight: CGFloat = 22,
+        wrapLongLines: Bool = false,
+        wrapMarker: String = "↪ "
     ) {
         self.addedBackground = addedBackground
         self.addedText = addedText
@@ -59,6 +63,8 @@ public struct DiffStyle: Sendable {
         self.contextLinesToShow = contextLinesToShow
         self.maxLineWidth = maxLineWidth
         self.minLineHeight = minLineHeight
+        self.wrapLongLines = wrapLongLines
+        self.wrapMarker = wrapMarker
     }
     
     public static let `default` = DiffStyle()
@@ -134,6 +140,13 @@ public struct DiffStyle: Sendable {
     public func withContextLines(_ lines: Int) -> DiffStyle {
         var copy = self
         copy.contextLinesToShow = lines
+        return copy
+    }
+    
+    public func withWrapLongLines(_ wrap: Bool, marker: String? = nil) -> DiffStyle {
+        var copy = self
+        copy.wrapLongLines = wrap
+        if let marker { copy.wrapMarker = marker }
         return copy
     }
 }
