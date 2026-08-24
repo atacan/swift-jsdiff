@@ -54,6 +54,14 @@ public struct DiffView: View {
         return copy
     }
     
+    /// Font size used by TextKit when measuring line breaks for wrapped lines.
+    /// Leave `nil` to use the platform default body size.
+    public func wrapFontSize(_ size: CGFloat?) -> DiffView {
+        var copy = self
+        copy.style = copy.style.withWrapFontSize(size)
+        return copy
+    }
+    
     public func font(_ font: Font) -> DiffView {
         var copy = self
         copy.style = copy.style.withFont(font)

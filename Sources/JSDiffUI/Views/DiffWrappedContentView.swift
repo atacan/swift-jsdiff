@@ -1,20 +1,27 @@
 import SwiftUI
+import JSDiff
 
 /// Renders a diff line's content, optionally splitting it into wrapped
-/// visual rows when `charactersPerLine` is non-nil (i.e. `wrapLongLines` enabled).
+/// visual rows when `availableWidth` is non-nil (i.e. `wrapLongLines` enabled).
+///
+/// On UIKit/AppKit platforms, break points are computed with TextKit layout
+/// (`DiffLineBreaker`) using the actual measurement font and available width,
+/// so segments match the real visual rows pixel-perfectly. Elsewhere it falls
+/// back to character-count estimation (`DiffLineWrapper`).
 ///
 /// `makeAttributed` receives `(segmentContent, isFirstVisualRow)` so callers can
 /// control prefix rendering and reuse their own styling.
 struct DiffWrappedContentView: View {
     let lineItem: DiffLineItem
     let style: DiffStyle
-    let charactersPerLine: Int?
+    /// Usable content width in points; `nil` disables wrapping.
+    let availableWidth: CGFloat?
     let makeAttributed: (String, Bool) -> AttributedString
     
     var body: some View {
-        if let limit = charactersPerLine {
+        if let width = availableWidth {
             VStack(alignment: .leading, spacing: 1) {
-                ForEach(DiffLineWrapper.wrap(lineItem.content, limit: limit, marker: style.wrapMarker)) { segment in
+                ForEach(segments(forWidth: width)) { segment in
                     HStack(alignment: .top, spacing: 0) {
                         if segment.isContinuation {
                             Text(style.wrapMarker)
@@ -32,5 +39,20 @@ struct DiffWrappedContentView: View {
             Text(makeAttributed(lineItem.content, true))
                 .font(style.font)
         }
+    }
+    
+    private func segments(forWidth width: CGFloat) -> [WrappedLineSegment] {
+        #if canImport(UIKit) || canImport(AppKit)
+        let font = DiffMetrics.monospacedFont(size: style.wrapFontSize ?? DiffMetrics.defaultBodyFontSize)
+        let markerWidth = DiffLineBreaker.measure(style.wrapMarker, font: font)
+        return DiffLineBreaker.segments(
+            lineItem.content,
+            width: width,
+            font: font,
+            markerWidth: markerWidth
+        )
+        #else
+        return DiffLineWrapper.wrap(lineItem.content, limit: max(10, Int(width / 10)), marker: style.wrapMarker)
+        #endif
     }
 }
