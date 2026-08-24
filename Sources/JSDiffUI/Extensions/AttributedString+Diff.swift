@@ -39,6 +39,15 @@ extension AttributedString {
         style: DiffStyle,
         includePrefix: Bool = true
     ) -> AttributedString {
+        buildDiffAttributedString(from: lineItem, content: lineItem.content, style: style, includePrefix: includePrefix)
+    }
+    
+    public static func buildDiffAttributedString(
+        from lineItem: DiffLineItem,
+        content: String,
+        style: DiffStyle,
+        includePrefix: Bool = true
+    ) -> AttributedString {
         var result = AttributedString()
         
         if includePrefix {
@@ -62,7 +71,7 @@ extension AttributedString {
             result.append(prefixAttr)
         }
         
-        var contentAttr = AttributedString(lineItem.content)
+        var contentAttr = AttributedString(content)
         
         switch lineItem.changeType {
         case .added:

@@ -79,26 +79,37 @@ struct DiffColumnView: View {
     let highlightRemoved: Bool
     
     var body: some View {
-        VStack(spacing: 0) {
-            headerView
-            
-            Divider()
-            
-            VStack(spacing: style.lineSpacing) {
-                ForEach(lines) { line in
-                    DiffColumnLineView(
-                        line: line,
-                        style: style,
-                        highlightAdded: highlightAdded,
-                        highlightRemoved: highlightRemoved,
-                        showLineNumbers: style.showLineNumbers
-                    )
+        GeometryReader { geo in
+            VStack(spacing: 0) {
+                headerView
+                
+                Divider()
+                
+                let charsPerLine = charactersPerLine(in: geo.size.width)
+                
+                VStack(spacing: style.lineSpacing) {
+                    ForEach(lines) { line in
+                        DiffColumnLineView(
+                            line: line,
+                            style: style,
+                            highlightAdded: highlightAdded,
+                            highlightRemoved: highlightRemoved,
+                            showLineNumbers: style.showLineNumbers,
+                            charactersPerLine: charsPerLine
+                        )
+                    }
                 }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+    
+    private func charactersPerLine(in width: CGFloat) -> Int? {
+        guard style.wrapLongLines else { return nil }
+        let gutterWidth: CGFloat = style.showLineNumbers ? 44 : 0
+        return DiffMetrics.charactersPerLine(forWidth: width - 16 - gutterWidth)
     }
     
     private var headerView: some View {
@@ -120,6 +131,7 @@ struct DiffColumnLineView: View {
     let highlightAdded: Bool
     let highlightRemoved: Bool
     let showLineNumbers: Bool
+    var charactersPerLine: Int? = nil
     
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -127,11 +139,16 @@ struct DiffColumnLineView: View {
                 lineNumberView
             }
             
-            Text(lineContent)
-                .font(style.font)
-                .foregroundColor(foregroundColor)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, 4)
+            DiffWrappedContentView(
+                lineItem: line,
+                style: style,
+                charactersPerLine: charactersPerLine
+            ) { content, isFirstRow in
+                attributedContent(content, isFirstRow: isFirstRow)
+            }
+            .foregroundColor(foregroundColor)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.leading, 4)
         }
         .frame(minHeight: style.minLineHeight)
         .background(backgroundColor)
@@ -153,23 +170,24 @@ struct DiffColumnLineView: View {
         }
     }
     
-    private var lineContent: AttributedString {
+    private func attributedContent(_ content: String, isFirstRow: Bool) -> AttributedString {
         var result = AttributedString()
         
-        if line.isAdded && highlightAdded {
-            var prefix = AttributedString(style.addedPrefix)
-            prefix.foregroundColor = .green
-            result.append(prefix)
-        } else if line.isRemoved && highlightRemoved {
-            var prefix = AttributedString(style.removedPrefix)
-            prefix.foregroundColor = .red
-            result.append(prefix)
-        } else if !line.content.isEmpty {
-            let space = AttributedString(" ")
-            result.append(space)
+        if isFirstRow {
+            if line.isAdded && highlightAdded {
+                var prefix = AttributedString(style.addedPrefix)
+                prefix.foregroundColor = .green
+                result.append(prefix)
+            } else if line.isRemoved && highlightRemoved {
+                var prefix = AttributedString(style.removedPrefix)
+                prefix.foregroundColor = .red
+                result.append(prefix)
+            } else if !content.isEmpty {
+                result.append(AttributedString(" "))
+            }
         }
         
-        result.append(AttributedString(line.content))
+        result.append(AttributedString(content))
         return result
     }
     
