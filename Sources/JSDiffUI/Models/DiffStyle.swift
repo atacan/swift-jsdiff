@@ -22,6 +22,8 @@ public struct DiffStyle: Sendable {
     public var minLineHeight: CGFloat
     public var wrapLongLines: Bool
     public var wrapMarker: String
+    /// Font size used for pixel-perfect wrap measurement (TextKit). `nil` uses the platform body size.
+    public var wrapFontSize: CGFloat?
     
     public init(
         addedBackground: Color = Color.green.opacity(0.2),
@@ -43,7 +45,8 @@ public struct DiffStyle: Sendable {
         maxLineWidth: CGFloat? = nil,
         minLineHeight: CGFloat = 22,
         wrapLongLines: Bool = false,
-        wrapMarker: String = "↪ "
+        wrapMarker: String = "↪ ",
+        wrapFontSize: CGFloat? = nil
     ) {
         self.addedBackground = addedBackground
         self.addedText = addedText
@@ -65,6 +68,7 @@ public struct DiffStyle: Sendable {
         self.minLineHeight = minLineHeight
         self.wrapLongLines = wrapLongLines
         self.wrapMarker = wrapMarker
+        self.wrapFontSize = wrapFontSize
     }
     
     public static let `default` = DiffStyle()
@@ -147,6 +151,12 @@ public struct DiffStyle: Sendable {
         var copy = self
         copy.wrapLongLines = wrap
         if let marker { copy.wrapMarker = marker }
+        return copy
+    }
+    
+    public func withWrapFontSize(_ size: CGFloat?) -> DiffStyle {
+        var copy = self
+        copy.wrapFontSize = size
         return copy
     }
 }

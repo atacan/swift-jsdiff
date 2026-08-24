@@ -79,6 +79,28 @@ public enum DiffLineWrapper: Sendable {
 }
 
 public enum DiffMetrics: Sendable {
+    /// Platform-default body font size used as the fallback measurement size.
+    public static var defaultBodyFontSize: CGFloat {
+        #if canImport(UIKit)
+        UIFont.systemFontSize
+        #elseif canImport(AppKit)
+        NSFont.systemFontSize
+        #else
+        14
+        #endif
+    }
+    
+    /// Monospaced platform font used for pixel-perfect wrap measurement.
+    public static func monospacedFont(size: CGFloat) -> PlatformFont {
+        #if canImport(UIKit)
+        return UIFont.monospacedSystemFont(ofSize: size, weight: .regular)
+        #elseif canImport(AppKit)
+        return NSFont.monospacedSystemFont(ofSize: size, weight: .regular)
+        #else
+        fatalError("Not available on this platform")
+        #endif
+    }
+    
     /// Approximate advance width of a character in the default monospaced body font.
     public static var monospaceCharWidth: CGFloat {
         #if canImport(UIKit)

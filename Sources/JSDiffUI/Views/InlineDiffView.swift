@@ -27,18 +27,18 @@ public struct InlineDiffLineView: View {
     let lineItem: DiffLineItem
     let style: DiffStyle
     let showLineNumbers: Bool
-    var charactersPerLine: Int? = nil
+    var availableWidth: CGFloat? = nil
     
     public init(
         lineItem: DiffLineItem,
         style: DiffStyle = .default,
         showLineNumbers: Bool = true,
-        charactersPerLine: Int? = nil
+        availableWidth: CGFloat? = nil
     ) {
         self.lineItem = lineItem
         self.style = style
         self.showLineNumbers = showLineNumbers
-        self.charactersPerLine = charactersPerLine
+        self.availableWidth = availableWidth
     }
     
     public var body: some View {
@@ -50,7 +50,7 @@ public struct InlineDiffLineView: View {
             DiffWrappedContentView(
                 lineItem: lineItem,
                 style: style,
-                charactersPerLine: charactersPerLine
+                availableWidth: availableWidth
             ) { content, isFirstRow in
                 AttributedString.buildDiffAttributedString(
                     from: lineItem,
