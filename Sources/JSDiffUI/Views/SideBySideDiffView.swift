@@ -85,7 +85,7 @@ struct DiffColumnView: View {
                 
                 Divider()
                 
-                let charsPerLine = charactersPerLine(in: geo.size.width)
+                let contentWidth = self.contentWidth(in: geo.size.width)
                 
                 VStack(spacing: style.lineSpacing) {
                     ForEach(lines) { line in
@@ -95,7 +95,7 @@ struct DiffColumnView: View {
                             highlightAdded: highlightAdded,
                             highlightRemoved: highlightRemoved,
                             showLineNumbers: style.showLineNumbers,
-                            charactersPerLine: charsPerLine
+                            availableWidth: contentWidth
                         )
                     }
                 }
@@ -106,10 +106,10 @@ struct DiffColumnView: View {
         }
     }
     
-    private func charactersPerLine(in width: CGFloat) -> Int? {
+    private func contentWidth(in width: CGFloat) -> CGFloat? {
         guard style.wrapLongLines else { return nil }
         let gutterWidth: CGFloat = style.showLineNumbers ? 44 : 0
-        return DiffMetrics.charactersPerLine(forWidth: width - 16 - gutterWidth)
+        return max(1, width - 16 - gutterWidth)
     }
     
     private var headerView: some View {
@@ -131,7 +131,7 @@ struct DiffColumnLineView: View {
     let highlightAdded: Bool
     let highlightRemoved: Bool
     let showLineNumbers: Bool
-    var charactersPerLine: Int? = nil
+    var availableWidth: CGFloat? = nil
     
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -142,7 +142,7 @@ struct DiffColumnLineView: View {
             DiffWrappedContentView(
                 lineItem: line,
                 style: style,
-                charactersPerLine: charactersPerLine
+                availableWidth: availableWidth
             ) { content, isFirstRow in
                 attributedContent(content, isFirstRow: isFirstRow)
             }

@@ -20,7 +20,7 @@ public struct UnifiedDiffView: View {
                         lineItem: item,
                         style: style,
                         showLineNumbers: style.showLineNumbers,
-                        charactersPerLine: Self.charactersPerLine(in: geo.size.width, style: style)
+                        availableWidth: Self.contentWidth(in: geo.size.width, style: style)
                     )
                 }
             }
@@ -30,10 +30,10 @@ public struct UnifiedDiffView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
     
-    static func charactersPerLine(in width: CGFloat, style: DiffStyle) -> Int? {
+    static func contentWidth(in width: CGFloat, style: DiffStyle) -> CGFloat? {
         guard style.wrapLongLines else { return nil }
         let gutterWidth: CGFloat = style.showLineNumbers ? 100 : 0
-        return DiffMetrics.charactersPerLine(forWidth: width - 16 - gutterWidth)
+        return max(1, width - 16 - gutterWidth)
     }
 }
 
@@ -61,7 +61,7 @@ public struct UnifiedPatchView: View {
                             lineItem: item,
                             style: style,
                             showLineNumbers: style.showLineNumbers,
-                            charactersPerLine: UnifiedDiffView.charactersPerLine(in: geo.size.width, style: style)
+                            availableWidth: UnifiedDiffView.contentWidth(in: geo.size.width, style: style)
                         )
                     }
                 }
@@ -118,7 +118,7 @@ struct UnifiedLineView: View {
     let lineItem: DiffLineItem
     let style: DiffStyle
     let showLineNumbers: Bool
-    var charactersPerLine: Int? = nil
+    var availableWidth: CGFloat? = nil
     
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -140,7 +140,7 @@ struct UnifiedLineView: View {
             DiffWrappedContentView(
                 lineItem: lineItem,
                 style: style,
-                charactersPerLine: charactersPerLine
+                availableWidth: availableWidth
             ) { content, isFirstRow in
                 AttributedString.buildDiffAttributedString(
                     from: lineItem,

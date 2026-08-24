@@ -324,6 +324,16 @@ DiffView(changes: changes)
     .wrapLines(true, marker: "… ")
 ```
 
+On macOS/iOS/tvOS/visionOS, break points are computed with TextKit layout using a real monospaced font and the actual available width, so segments match the rendered rows exactly. By default the platform body font size is used for measurement; if your content font differs significantly, specify it for best results:
+
+```swift
+DiffView(changes: changes)
+    .wrapLines(true)
+    .wrapFontSize(14)
+```
+
+(On platforms without TextKit support in this package, wrapping falls back to character-count estimation.)
+
 ### Available Style Presets
 
 | Preset | Description |

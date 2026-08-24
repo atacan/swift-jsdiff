@@ -5,7 +5,7 @@ public struct Hunk: Sendable, Codable, Equatable {
     public let newLines: Int
     public let lines: [String]
     
-    internal init(oldStart: Int, oldLines: Int, newStart: Int, newLines: Int, lines: [String]) {
+    public init(oldStart: Int, oldLines: Int, newStart: Int, newLines: Int, lines: [String]) {
         self.oldStart = oldStart
         self.oldLines = oldLines
         self.newStart = newStart
