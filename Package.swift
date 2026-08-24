@@ -34,7 +34,7 @@ let package = Package(
         ),
         .testTarget(
             name: "JSDiffTests",
-            dependencies: ["JSDiff"]
+            dependencies: ["JSDiff", "JSDiffUI"]
         ),
     ]
 )

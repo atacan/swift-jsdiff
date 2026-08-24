@@ -47,6 +47,13 @@ public struct DiffView: View {
         return copy
     }
     
+    /// Enables wrapping of long lines instead of letting the text truncate or overflow.
+    public func wrapLines(_ wrap: Bool, marker: String? = nil) -> DiffView {
+        var copy = self
+        copy.style = copy.style.withWrapLongLines(wrap, marker: marker)
+        return copy
+    }
+    
     public func font(_ font: Font) -> DiffView {
         var copy = self
         copy.style = copy.style.withFont(font)
@@ -72,6 +79,12 @@ public struct PatchView: View {
         copy.style = style
         return copy
     }
+    
+    public func wrapLines(_ wrap: Bool, marker: String? = nil) -> PatchView {
+        var copy = self
+        copy.style = copy.style.withWrapLongLines(wrap, marker: marker)
+        return copy
+    }
 }
 
 public struct PatchesView: View {
@@ -90,6 +103,12 @@ public struct PatchesView: View {
     public func diffStyle(_ style: DiffStyle) -> PatchesView {
         var copy = self
         copy.style = style
+        return copy
+    }
+    
+    public func wrapLines(_ wrap: Bool, marker: String? = nil) -> PatchesView {
+        var copy = self
+        copy.style = copy.style.withWrapLongLines(wrap, marker: marker)
         return copy
     }
 }
@@ -149,5 +168,18 @@ public struct DiffStylePicker: View {
     ]
     
     DiffView(changes: changes, displayStyle: .unified)
+        .frame(width: 500, height: 400)
+}
+
+#Preview("Diff View - Wrapped Lines") {
+    let longLine = "This is a very long line of text that will wrap onto multiple visual rows when wrapping is enabled."
+    let changes: [Change] = [
+        Change(value: "Short unchanged line\n", added: false, removed: false, count: 1),
+        Change(value: longLine + "\n", added: false, removed: true, count: 1),
+        Change(value: "A modified " + longLine + "\n", added: true, removed: false, count: 1)
+    ]
+    
+    DiffView(changes: changes, displayStyle: .unified)
+        .wrapLines(true)
         .frame(width: 500, height: 400)
 }

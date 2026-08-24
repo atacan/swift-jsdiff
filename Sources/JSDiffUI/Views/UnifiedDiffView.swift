@@ -13,17 +13,27 @@ public struct UnifiedDiffView: View {
     public var body: some View {
         let lineItems = DiffLineProcessor.processChanges(changes)
         
-        VStack(spacing: style.lineSpacing) {
-            ForEach(lineItems) { item in
-                UnifiedLineView(
-                    lineItem: item,
-                    style: style,
-                    showLineNumbers: style.showLineNumbers
-                )
+        GeometryReader { geo in
+            VStack(spacing: style.lineSpacing) {
+                ForEach(lineItems) { item in
+                    UnifiedLineView(
+                        lineItem: item,
+                        style: style,
+                        showLineNumbers: style.showLineNumbers,
+                        charactersPerLine: Self.charactersPerLine(in: geo.size.width, style: style)
+                    )
+                }
             }
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(8)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    
+    static func charactersPerLine(in width: CGFloat, style: DiffStyle) -> Int? {
+        guard style.wrapLongLines else { return nil }
+        let gutterWidth: CGFloat = style.showLineNumbers ? 100 : 0
+        return DiffMetrics.charactersPerLine(forWidth: width - 16 - gutterWidth)
     }
 }
 
@@ -44,17 +54,20 @@ public struct UnifiedPatchView: View {
             
             let lineItems = DiffLineProcessor.processHunks(patch.hunks)
             
-            VStack(spacing: style.lineSpacing) {
-                ForEach(lineItems) { item in
-                    UnifiedLineView(
-                        lineItem: item,
-                        style: style,
-                        showLineNumbers: style.showLineNumbers
-                    )
+            GeometryReader { geo in
+                VStack(spacing: style.lineSpacing) {
+                    ForEach(lineItems) { item in
+                        UnifiedLineView(
+                            lineItem: item,
+                            style: style,
+                            showLineNumbers: style.showLineNumbers,
+                            charactersPerLine: UnifiedDiffView.charactersPerLine(in: geo.size.width, style: style)
+                        )
+                    }
                 }
+                .padding(8)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(8)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
     
@@ -105,6 +118,7 @@ struct UnifiedLineView: View {
     let lineItem: DiffLineItem
     let style: DiffStyle
     let showLineNumbers: Bool
+    var charactersPerLine: Int? = nil
     
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -123,9 +137,19 @@ struct UnifiedLineView: View {
                 }
             }
             
-            Text(AttributedString.buildDiffAttributedString(from: lineItem, style: style))
-                .font(style.font)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            DiffWrappedContentView(
+                lineItem: lineItem,
+                style: style,
+                charactersPerLine: charactersPerLine
+            ) { content, isFirstRow in
+                AttributedString.buildDiffAttributedString(
+                    from: lineItem,
+                    content: content,
+                    style: style,
+                    includePrefix: isFirstRow
+                )
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(minHeight: style.minLineHeight)
         .background(lineBackground)
