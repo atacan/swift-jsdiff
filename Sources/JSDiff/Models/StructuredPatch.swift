@@ -9,7 +9,7 @@ public struct StructuredPatch: Sendable, Codable, Equatable, Identifiable {
         "\(oldFileName)->\(newFileName)"
     }
     
-    internal init(oldFileName: String, newFileName: String, oldHeader: String?, newHeader: String?, hunks: [Hunk]) {
+    public init(oldFileName: String, newFileName: String, oldHeader: String?, newHeader: String?, hunks: [Hunk]) {
         self.oldFileName = oldFileName
         self.newFileName = newFileName
         self.oldHeader = oldHeader
